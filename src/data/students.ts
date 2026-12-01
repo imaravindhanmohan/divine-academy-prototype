@@ -1,0 +1,36 @@
+import type { Student } from "../types/student"
+
+export const students: Student[] = [
+  {
+    id: "student-001",
+    studentCode: "DK001",
+    name: "Arjun Kumar",
+    photo: "",
+    dateOfBirth: "2012-05-14",
+    joinedDate: "2026-01-10",
+    branchId: "branch-001",
+    groupId: "group-001",
+    belt: "White",
+    parentName: "Kumar",
+    phone: "",
+    email: "",
+    address: "",
+    isActive: true,
+  },
+  {
+    id: "student-002",
+    studentCode: "DK002",
+    name: "Ananya Ravi",
+    photo: "",
+    dateOfBirth: "2013-08-21",
+    joinedDate: "2026-01-15",
+    branchId: "branch-001",
+    groupId: "group-001",
+    belt: "White",
+    parentName: "Ravi",
+    phone: "",
+    email: "",
+    address: "",
+    isActive: true,
+  },
+]
