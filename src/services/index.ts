@@ -21,6 +21,20 @@ function initIfEmpty<T>(key: string, seed: T): T {
 }
 
 export function initAllData() {
+  const demoDataVersion = 'v2';
+
+  if (localStorage.getItem('dakyl_demo_data_version') !== demoDataVersion) {
+    save(KEYS.students, seedStudents);
+    save(KEYS.branches, seedBranches);
+    save(KEYS.attendance, seedAttendance);
+    save(KEYS.scores, seedScores);
+    save(KEYS.beltHistory, seedBeltHistory);
+    save(KEYS.certificates, seedCertificates);
+    save(KEYS.notifications, seedNotifications);
+
+    localStorage.setItem('dakyl_demo_data_version', demoDataVersion);
+  }
+
   initIfEmpty(KEYS.users, seedUsers);
   initIfEmpty(KEYS.students, seedStudents);
   initIfEmpty(KEYS.branches, seedBranches);

@@ -22,141 +22,43 @@ export const seedUsers: User[] = [
   },
 ];
 
-export const seedBranches: Branch[] = [
-  {
-    id: 'b-thiruvanmiyur',
-    name: 'Thiruvanmiyur',
-    address: '12, 1st Cross Street, Thiruvanmiyur, Chennai, Tamil Nadu 600041',
-    contact: '+91 98400 12345',
+export const seedBranches: Branch[] = Array.from({ length: 5 }, (_, index) => {
+  const number = index + 1;
+  return {
+    id: 'branch-' + number,
+    name: 'Branch ' + number,
+    address: 'Branch ' + number + ', Chennai',
+    contact: '',
     schedule: 'Wednesday 6:00 PM - 8:00 PM, Saturday 6:00 AM - 8:00 AM',
-  },
-  {
-    id: 'b-kottivakkam',
-    name: 'Kottivakkam',
-    address: '8, Beach Road, Kottivakkam, Chennai, Tamil Nadu 600041',
-    contact: '+91 98400 23456',
-    schedule: 'Wednesday 6:30 PM - 8:30 PM, Saturday 6:30 AM - 8:30 AM',
-  },
-  {
-    id: 'b-triplicane',
-    name: 'Triplicane',
-    address: '45, Triplicane High Road, Chennai, Tamil Nadu 600005',
-    contact: '+91 98400 34567',
-    schedule: 'Wednesday 7:00 PM - 9:00 PM, Saturday 7:00 AM - 9:00 AM',
-  },
-];
+  };
+});
 
-export const seedStudents: Student[] = [
-  {
-    id: 'DK001',
+export const seedStudents: Student[] = Array.from({ length: 50 }, (_, index) => {
+  const number = index + 1;
+  const branchNumber = Math.floor(index / 10) + 1;
+  const belts: Student['currentBelt'][] = [
+    'Orange', 'Blue', 'Brown 3', 'White', 'Green', 'Brown 1',
+  ];
+
+  return {
+    id: 'DK' + String(number).padStart(3, '0'),
     photo: '',
-    fullName: 'Arjun Suresh',
-    gender: 'male',
-    dob: '2015-04-12',
-    parentName: 'Suresh Kumar',
-    parentContact: '+91 90000 11111',
-    alternateContact: '+91 90000 22222',
-    email: 'suresh.kumar@example.com',
-    address: '14, 2nd Street, Thiruvanmiyur, Chennai',
-    branchId: 'b-thiruvanmiyur',
-    joiningDate: '2023-06-01',
-    currentBelt: 'Orange',
-    notes: 'Quick learner, good focus.',
-    status: 'active',
-    createdAt: '2023-06-01T00:00:00Z',
-  },
-  {
-    id: 'DK002',
-    photo: '',
-    fullName: 'Deepika Ramesh',
-    gender: 'female',
-    dob: '2014-09-23',
-    parentName: 'Ramesh Iyer',
-    parentContact: '+91 90000 33333',
+    fullName: 'Student ' + number,
+    gender: number % 2 === 0 ? 'female' : 'male',
+    dob: '2015-01-01',
+    parentName: '',
+    parentContact: '',
     alternateContact: '',
-    email: 'ramesh.iyer@example.com',
-    address: '22, Beach Road, Kottivakkam, Chennai',
-    branchId: 'b-kottivakkam',
-    joiningDate: '2022-11-15',
-    currentBelt: 'Blue',
-    notes: 'Excellent technique and discipline.',
-    status: 'active',
-    createdAt: '2022-11-15T00:00:00Z',
-  },
-  {
-    id: 'DK003',
-    photo: '',
-    fullName: 'Vignesh Senthil',
-    gender: 'male',
-    dob: '2012-01-30',
-    parentName: 'Senthil Raj',
-    parentContact: '+91 90000 44444',
-    alternateContact: '+91 90000 55555',
-    email: 'senthil.raj@example.com',
-    address: '50, High Road, Triplicane, Chennai',
-    branchId: 'b-triplicane',
-    joiningDate: '2021-03-10',
-    currentBelt: 'Brown 3',
-    notes: 'Senior student, disciplined.',
-    status: 'active',
-    createdAt: '2021-03-10T00:00:00Z',
-  },
-  {
-    id: 'DK004',
-    photo: '',
-    fullName: 'Lakshmi Venkat',
-    gender: 'female',
-    dob: '2016-07-08',
-    parentName: 'Venkat Subramani',
-    parentContact: '+91 90000 66666',
-    alternateContact: '',
-    email: 'venkat.s@example.com',
-    address: '5, Temple Street, Thiruvanmiyur, Chennai',
-    branchId: 'b-thiruvanmiyur',
-    joiningDate: '2024-01-20',
-    currentBelt: 'White',
+    email: '',
+    address: '',
+    branchId: 'branch-' + branchNumber,
+    joiningDate: '2024-01-01',
+    currentBelt: belts[number - 1] ?? 'White',
     notes: '',
     status: 'active',
-    createdAt: '2024-01-20T00:00:00Z',
-  },
-  {
-    id: 'DK005',
-    photo: '',
-    fullName: 'Karthik Manoj',
-    gender: 'male',
-    dob: '2013-12-15',
-    parentName: 'Manoj Prabhu',
-    parentContact: '+91 90000 77777',
-    alternateContact: '+91 90000 88888',
-    email: 'manoj.prabhu@example.com',
-    address: '18, Sea View, Kottivakkam, Chennai',
-    branchId: 'b-kottivakkam',
-    joiningDate: '2022-08-05',
-    currentBelt: 'Green',
-    notes: 'Strong in kata.',
-    status: 'active',
-    createdAt: '2022-08-05T00:00:00Z',
-  },
-  {
-    id: 'DK006',
-    photo: '',
-    fullName: 'Priya Anand',
-    gender: 'female',
-    dob: '2010-05-20',
-    parentName: 'Anand Krishnan',
-    parentContact: '+91 90000 99999',
-    alternateContact: '',
-    email: 'anand.k@example.com',
-    address: '30, Mosque Street, Triplicane, Chennai',
-    branchId: 'b-triplicane',
-    joiningDate: '2020-09-01',
-    currentBelt: 'Brown 1',
-    notes: 'Senior, eligible for instructor promotion.',
-    status: 'active',
-    createdAt: '2020-09-01T00:00:00Z',
-  },
-];
-
+    createdAt: '2024-01-01T00:00:00Z',
+  };
+});
 export const seedBeltHistory: BeltHistory[] = [
   { id: 'bh1', studentId: 'DK001', fromBelt: 'None', toBelt: 'White', date: '2023-06-01' },
   { id: 'bh2', studentId: 'DK001', fromBelt: 'White', toBelt: 'Yellow', date: '2023-09-01' },
@@ -240,8 +142,8 @@ export const seedCertificates: Certificate[] = [
 ];
 
 export const seedNotifications: Notification[] = [
-  { id: 'n1', message: 'New student Lakshmi Venkat joined Thiruvanmiyur branch', type: 'student', read: false, createdAt: '2024-01-20T00:00:00Z' },
-  { id: 'n2', message: 'DK002 Deepika Ramesh promoted to Blue belt', type: 'belt', read: false, createdAt: '2024-02-15T00:00:00Z' },
+  { id: 'n1', message: 'New student Student 4 joined Branch 1', type: 'student', read: false, createdAt: '2024-01-20T00:00:00Z' },
+  { id: 'n2', message: 'DK002 Student 2 promoted to Blue belt', type: 'belt', read: false, createdAt: '2024-02-15T00:00:00Z' },
   { id: 'n3', message: 'Attendance marked for 24 Aug 2024', type: 'attendance', read: true, createdAt: '2024-08-24T00:00:00Z' },
 ];
 
